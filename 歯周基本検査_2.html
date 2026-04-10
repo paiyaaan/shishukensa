@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="ja"><head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"> <meta name="apple-mobile-web-app-capable" content="yes"> <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <title>歯周基本検査</title> <style> * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } html { height: 100%; } body { margin: 0; padding: 8px; padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: max(8px, env(safe-area-inset-bottom)); background: #e2e8f0; font-family: -apple-system, 'Hiragino Sans', sans-serif; color: #1e293b; } .card { background: white; border-radius: 14px; padding: 10px 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.13); } /* ヘッダー */ .hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #334155; padding-bottom: 7px; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; } .hdr h2 { margin: 0; font-size: 15px; white-space: nowrap; flex-shrink: 0; } .hdr-r { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; } .hdr input[type="text"] { width: 75px; border: none; border-bottom: 2px solid #94a3b8; font-size: 13px; background: transparent; } .hdr input[type="date"] { border: none; font-size: 13px; background: transparent; } .mode-tabs { display: flex; gap: 4px; background: #f1f5f9; border-radius: 10px; padding: 3px; flex-shrink: 0; } .mode-tab { padding: 6px 16px; border-radius: 8px; border: none; font-size: 14px; font-weight: bold; cursor: pointer; background: transparent; color: #64748b; } .mode-tab.active { background: #1e293b; color: white; } /* 統計 */ .stats { display: grid; grid-template-columns: repeat(5,1fr); gap: 5px; margin-bottom: 8px; } .sbox { background: #f8fafc; padding: 5px 4px; border-radius: 8px; text-align: center; border-left: 4px solid #94a3b8; font-size: 10px; line-height: 1.4; } .sval { font-size: 20px; font-weight: 900; display: block; } /* フェーズバー */ .phase-bar { display: none; gap: 4px; margin-bottom: 6px; } .phase-bar.show { display: flex; } .phase-step { flex: 1; padding: 4px 2px; border-radius: 6px; text-align: center; font-size: 10px; font-weight: bold; background: #f1f5f9; color: #94a3b8; line-height: 1.3; } .phase-step.done { background: #dcfce7; color: #15803d; } .phase-step.active { background: #1e293b; color: white; } /* 歯式 */ .jaw-wrap { border: 2px solid #e2e8f0; border-radius: 10px; padding: 4px; margin-bottom: 6px; display: flex; flex-direction: column; gap: 3px; touch-action: none; user-select: none; } .jaw-row { display: grid; grid-template-columns: repeat(16,1fr); gap: 2px; } .tbox { border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 8px; text-align: center; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; cursor: pointer; overflow: hidden; padding: 1px 0; } .tbox:active { opacity: 0.7; } .q-ur { background: #ffedd5; } .q-ul { background: #dcfce7; } .q-lr { background: #fef9c3; } .q-ll { background: #ede9fe; } .qlabel { position: absolute; top: 1px; left: 2px; font-size: 7px; color: #64748b; font-weight: bold; } .tnum { font-weight: bold; background: rgba(255,255,255,0.55); width: 100%; font-size: 11px; padding: 1px 0; border-bottom: 1px solid #cbd5e1; } .missing { background: #e2e8f0 !important; opacity: 0.4; } .active-tbox { border: 3px solid #2563eb !important; box-shadow: 0 0 10px rgba(37,99,235,0.4); z-index: 10; } .range-start-tbox { border: 3px solid #f59e0b !important; box-shadow: 0 0 8px rgba(245,158,11,0.5); z-index: 9; } .range-in-tbox { border: 2px solid #f59e0b !important; } .drag-range-tbox { border: 2px solid #f59e0b !important; background-color: rgba(254,243,199,0.7) !important; } .mode-1 .tbox { height: 105px; } .mode-6 .tbox { height: 122px; } /* 1点法PD */ .vnum { font-size: 20px; font-weight: 900; line-height: 1; } .c-o { color: #f97316; } .c-r { color: #dc2626; } .c-p { color: #7e22ce; } /* 6点法PD（歯ボックス内） */ .pd6-wrap { width: 100%; padding: 0 1px; } .pd6-row { display: flex; justify-content: space-around; width: 100%; } .pd6-cell { font-size: 9px; font-weight: 900; line-height: 1.3; border-radius: 2px; flex: 1; text-align: center; padding: 0 1px; } .pd6-sep { font-size: 7px; color: #94a3b8; text-align: center; line-height: 1.2; } .has-bop { background: #fecaca !important; } .has-pus { background: #bfdbfe !important; } .has-both { background: #e9d5ff !important; } /* プラーク円 */ .pchart { width: 24px; height: 24px; border: 1px solid #94a3b8; border-radius: 50%; position: relative; overflow: hidden; background: white; flex-shrink: 0; } .pp { position: absolute; width: 100%; height: 100%; background: #facc15; opacity: 0; pointer-events: none; } .st { clip-path: polygon(50% 50%, 0 0, 100% 0); } .sb { clip-path: polygon(50% 50%, 0 100%, 100% 100%); } .sl { clip-path: polygon(50% 50%, 0 0, 0 100%); } .sr { clip-path: polygon(50% 50%, 100% 0, 100% 100%); } /* 動揺度：大きく表示 */ .mob { color: #475569; font-size: 9px; font-weight: bold; } .mob-val { font-size: 13px; font-weight: 900; color: #1e293b; } .dots { display: flex; justify-content: center; gap: 2px; height: 7px; } /* ── 6点セレクター ── */ #pt-picker { display: none; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 10px; padding: 6px 8px; margin-bottom: 6px; } #pt-picker.show { display: block; } .picker-title { font-size: 12px; font-weight: bold; color: #64748b; margin-bottom: 5px; } .picker-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; } .pt-btn { border-radius: 8px; border: 2px solid #e2e8f0; background: white; padding: 6px 2px; font-size: 11px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 52px; justify-content: center; } .pt-btn.selected { border-color: #2563eb; background: #eff6ff; } .pt-btn.has-bop { background: #fecaca; border-color: #ef4444; } .pt-btn.has-pus { background: #bfdbfe; border-color: #3b82f6; } .pt-btn.has-both { background: #e9d5ff; border-color: #a855f7; } .pt-btn.selected.has-bop { border-color: #2563eb; } .pt-btn.selected.has-pus { border-color: #2563eb; } .pt-btn.selected.has-both { border-color: #2563eb; } .pt-lbl { font-size: 10px; color: #64748b; } .pt-val { font-size: 16px; font-weight: 900; } /* 入力パネル */ .panel { background: #f1f5f9; border-top: 3px solid #cbd5e1; border-radius: 10px; padding: 8px 10px; display: flex; gap: 10px; align-items: stretch; } .p-left { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 88px; flex-shrink: 0; } #cur-lbl { font-size: 28px; font-weight: 900; color: #2563eb; line-height: 1; } #cur-sub { font-size: 12px; color: #059669; font-weight: bold; text-align: center; min-height: 16px; background: #f0fdf4; border-radius: 6px; padding: 1px 8px; } .p-mid { display: flex; gap: 10px; border-right: 2px solid #cbd5e1; padding-right: 10px; flex-shrink: 0; } .mob-col { display: flex; flex-direction: column; align-items: center; gap: 4px; } .sec-lbl { font-size: 10px; color: #64748b; font-weight: bold; } .plq-col { display: flex; flex-direction: column; align-items: center; gap: 3px; } .plq-grid { display: grid; grid-template-columns: 50px 50px 50px; grid-template-rows: 46px 46px 46px; gap: 3px; } .p-right { flex: 1; display: grid; grid-template-columns: repeat(6,1fr); gap: 5px; } .btn { border-radius: 11px; font-weight: bold; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 3px 5px rgba(0,0,0,0.12); background: white; color: #1e293b; -webkit-appearance: none; } .btn:active { opacity: 0.7; transform: scale(0.94); } .bn { background: #1e293b; color: white; font-size: 26px; min-height: 60px; } .bp { background: #fef08a; color: #713f12; font-size: 14px; font-weight: 900; width: 100%; height: 100%; } .bm { border: 1.5px solid #cbd5e1; height: 40px; width: 48px; font-size: 18px; } .bc { height: 40px; width: 100%; font-size: 13px; border: 1.5px solid #cbd5e1; } #range-btn.range-active { background: #f59e0b !important; color: white !important; border-color: #d97706 !important; } #missing-btn.missing-active { background: #dc2626 !important; color: white !important; border: none !important; } @media print { .panel,.phase-bar,#pt-picker { display: none !important; } } </style></head><body><div class="card"> <div class="hdr"> <h2>歯周基本検査</h2> <div class="mode-tabs"> <button class="mode-tab active" onclick="setMode(1)">1点法</button> <button class="mode-tab" onclick="setMode(6)">6点法</button> </div> <div class="hdr-r"> <span>No：<input type="text" id="karte-no" placeholder="カルテ番号" style="width:85px"></span> <span>氏：<input type="text" placeholder="氏名"></span> <span>日：<input type="date" id="d-in"></span> <button id="copy-btn" onclick="copyEMR()" style="background:#059669;color:white;border:none;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:bold;">📋 カルテコピー</button> <button onclick="window.print()" style="padding:8px 10px;background:#f1f5f9;border:1.5px solid #cbd5e1;border-radius:10px;font-size:12px;font-weight:bold;">印刷</button> </div> </div> <div class="stats"> <div class="sbox">現在歯数<br><span class="sval" id="s-t">28</span>本</div> <div class="sbox" style="border-color:#facc15">PCR<br><span class="sval" id="s-p" style="color:#a16207">0</span>%</div> <div class="sbox" style="border-color:#ef4444">BOP<br><span class="sval" id="s-b" style="color:#dc2626">0</span>%</div> <div class="sbox" style="border-color:#3b82f6">排膿率<br><span class="sval" id="s-n" style="color:#2563eb">0</span>%</div> <div class="sbox" style="border-color:#a855f7">4mm↑<br><span class="sval" id="s-d" style="color:#7c3aed">0</span><span style="font-size:11px;color:#7c3aed"> / <span id="s-meas">0</span>箇所</span></div> </div> <div id="phase-bar" class="phase-bar"> <div id="ph-0" class="phase-step">① 下顎頬側<br>#38→#48</div> <div id="ph-1" class="phase-step">② 下顎舌側<br>#48→#38</div> <div id="ph-2" class="phase-step">③ 上顎頬側<br>#28→#18</div> <div id="ph-3" class="phase-step">④ 上顎口蓋<br>#18→#28</div> </div> <div id="jaw-wrap" class="jaw-wrap mode-1"> <div id="u-row" class="jaw-row"></div> <div id="l-row" class="jaw-row"></div> </div> <div id="pt-picker"> <div class="picker-title" id="picker-title">#38 の計測点を選択</div> <div class="picker-grid" id="picker-grid"></div> </div> <div class="panel"> <div class="p-left"> <div id="cur-lbl">#38</div> <div id="cur-sub"></div> <button class="btn bc" onclick="goBack()">◀ 戻る</button> <button id="missing-btn" class="btn bc" onclick="markMissing()" style="background:#64748b;color:white;border:none;">欠損</button> <button id="range-btn" class="btn bc" onclick="toggleRange()" style="background:#f1f5f9;font-size:12px;">範囲選択</button> <button class="btn bc" onclick="clVal()" style="background:#f1f5f9;font-size:14px;">C</button> </div> <div class="p-mid"> <div class="mob-col"> <span class="sec-lbl">動揺度</span> <button class="btn bm" onclick="setM(0)">0</button> <button class="btn bm" onclick="setM(1)">1</button> <button class="btn bm" onclick="setM(2)">2</button> <button class="btn bm" onclick="setM(3)">3</button> </div> <div class="plq-col"> <span class="sec-lbl">プラーク</span> <div class="plq-grid"> <button id="pb-t" style="grid-column:2;grid-row:1" class="btn bp" onclick="tPl('top')">B</button> <button id="pb-l" style="grid-column:1;grid-row:2" class="btn bp" onclick="tPl('left')">D</button> <button id="pb-r" style="grid-column:3;grid-row:2" class="btn bp" onclick="tPl('right')">M</button> <button id="pb-b" style="grid-column:2;grid-row:3" class="btn bp" onclick="tPl('bottom')">P</button> </div> </div> </div> <div class="p-right"> <button class="btn bn" onclick="pr(1)">1</button> <button class="btn bn" onclick="pr(2)">2</button> <button class="btn bn" onclick="pr(3)">3</button> <button class="btn bn" style="color:#fb923c" onclick="pr(4)">4</button> <button class="btn bn" style="color:#fb923c" onclick="pr(5)">5</button> <button class="btn" onclick="tB()" style="background:#ef4444;color:white;font-size:18px;font-weight:900;min-height:60px;border-radius:11px;">BOP</button> <button class="btn bn" style="color:#f87171" onclick="pr(6)">6</button> <button class="btn bn" style="color:#f87171" onclick="pr(7)">7</button> <button class="btn bn" style="color:#c084fc" onclick="pr(8)">8</button> <button class="btn bn" style="color:#c084fc" onclick="pr(9)">9</button> <button class="btn bn" style="color:#c084fc" onclick="pr(10)">10</button> <button class="btn" onclick="tPs()" style="background:#3b82f6;color:white;font-size:16px;font-weight:900;min-height:60px;border-radius:11px;">排膿</button> </div> </div></div><script>
+const WISDOM_TEETH = new Set([18,28,38,48]);
+const uArr = [18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28];
+const lArr = [48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38];
+const TEETH = [...uArr,...lArr];
+const RIGHTS = new Set([18,17,16,15,14,13,12,11,48,47,46,45,44,43,42,41]);
+const INPUT_1 = [38,37,36,35,34,33,32,31,41,42,43,44,45,46,47,48,18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28];
+const PHASES = [
+  { teeth:[38,37,36,35,34,33,32,31,41,42,43,44,45,46,47,48], idxs:[0,1,2], labels:['頬遠','頬中','頬近'] },
+  { teeth:[48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38], idxs:[3,4,5], labels:['舌遠','舌中','舌近'] },
+  { teeth:[28,27,26,25,24,23,22,21,11,12,13,14,15,16,17,18], idxs:[0,1,2], labels:['頬遠','頬中','頬近'] },
+  { teeth:[18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28], idxs:[3,4,5], labels:['口蓋遠','口蓋中','口蓋近'] },
+];
+function ptLabel(tooth,pdIdx){const isU=uArr.includes(tooth);const sides=isU?['頬','頬','頬','口蓋','口蓋','口蓋']:['頬','頬','頬','舌','舌','舌'];const pos=['遠','中','近','遠','中','近'];return sides[pdIdx]+pos[pdIdx];}
+function buildSeq6(){const seq=[];PHASES.forEach((ph,phIdx)=>{ph.teeth.forEach(tooth=>{ph.idxs.forEach((pdIdx,pos)=>{seq.push({tooth,pdIdx,phaseIdx:phIdx,label:ph.labels[pos]});});});});return seq;}
+let SEQ6=[],mode=1,cur1=0,cur6=0,states={};
+let rangeSelMode=false,rangeStart=null,rangeList=null;
+// ドラッグ範囲選択
+let dragSelActive=false,dragSelStart=null,dragSelEnd=null,dragMoved=false,dragSuppressClick=false;
+
+function getTboxFromPoint(x,y){
+  const el=document.elementFromPoint(x,y);
+  if(!el) return null;
+  const tbox=el.closest('.tbox');
+  if(!tbox) return null;
+  const id=tbox.id;
+  const n=parseInt(id.replace('t-',''));
+  return (!isNaN(n)&&TEETH.includes(n))?n:null;
+}
+function updateDragPreview(){
+  TEETH.forEach(n=>{const el=document.getElementById('t-'+n);if(el)el.classList.remove('drag-range-tbox');});
+  if(!dragSelStart||!dragSelEnd) return;
+  const i1=INPUT_1.indexOf(dragSelStart),i2=INPUT_1.indexOf(dragSelEnd);
+  if(i1<0||i2<0) return;
+  const lo=Math.min(i1,i2),hi=Math.max(i1,i2);
+  INPUT_1.slice(lo,hi+1).forEach(n=>{const el=document.getElementById('t-'+n);if(el)el.classList.add('drag-range-tbox');});
+}
+function initDragEvents(){
+  const jw=document.getElementById('jaw-wrap');
+  jw.addEventListener('touchstart',e=>{
+    const n=getTboxFromPoint(e.touches[0].clientX,e.touches[0].clientY);
+    if(n===null) return;
+    dragSelActive=true; dragSelStart=n; dragSelEnd=n; dragMoved=false; dragSuppressClick=false;
+    updateDragPreview();
+  },{passive:true});
+  jw.addEventListener('touchmove',e=>{
+    if(!dragSelActive) return;
+    e.preventDefault();
+    const n=getTboxFromPoint(e.touches[0].clientX,e.touches[0].clientY);
+    if(n!==null && n!==dragSelEnd){dragMoved=true; dragSelEnd=n; updateDragPreview();}
+  },{passive:false});
+  jw.addEventListener('touchend',e=>{
+    if(!dragSelActive){return;}
+    if(dragMoved && dragSelStart!==null && dragSelEnd!==null){
+      const i1=INPUT_1.indexOf(dragSelStart),i2=INPUT_1.indexOf(dragSelEnd);
+      const lo=Math.min(i1,i2),hi=Math.max(i1,i2);
+      rangeList=INPUT_1.slice(lo,hi+1).filter(t=>!states[t].missing);
+      if(rangeList.length>0) cur1=INPUT_1.indexOf(rangeList[0]);
+      TEETH.forEach(n=>{const el=document.getElementById('t-'+n);if(el)el.classList.remove('drag-range-tbox');});
+      updateRangeBtn(); updateRangeHighlight(); upd();
+      dragSuppressClick=true;
+    }
+    dragSelActive=false; dragSelStart=null; dragSelEnd=null; dragMoved=false;
+  },{passive:true});
+}
+
+function init(){
+  SEQ6=buildSeq6();
+  TEETH.forEach(n=>{states[n]={bop:false,pus:false,bop6:[false,false,false,false,false,false],pus6:[false,false,false,false,false,false],mobility:null,pd1:'-',pd6:['-','-','-','-','-','-'],plaque:{buccal:false,mesial:false,distal:false,lingual:false},missing:false};});
+  WISDOM_TEETH.forEach(n=>{states[n].missing=true;});
+  uArr.forEach(n=>makeT(n,'u-row')); lArr.forEach(n=>makeT(n,'l-row'));
+  WISDOM_TEETH.forEach(n=>{document.getElementById('t-'+n).classList.add('missing');});
+  cur1=0; while(cur1<INPUT_1.length&&states[INPUT_1[cur1]].missing)cur1++;
+  cur6=0; while(cur6<SEQ6.length&&states[SEQ6[cur6].tooth].missing)cur6++;
+  document.getElementById('d-in').valueAsDate=new Date();
+  initDragEvents();
+  upd();
+}
+
+function makeT(n,rowId){
+  const d=document.createElement('div');
+  d.id='t-'+n;
+  let qc='',ql='';
+  if(uArr.includes(n)){qc=(n>=11&&n<=18)?'q-ur':'q-ul';ql=(n===18)?'右上':(n===28)?'左上':'';}
+  else{qc=(n>=41&&n<=48)?'q-lr':'q-ll';ql=(n===48)?'右下':(n===38)?'左下':'';}
+  d.className='tbox '+qc;
+  d.innerHTML=`<span class="qlabel">${ql}</span><div class="tnum">#${n}</div><div class="pchart"><div id="pt-${n}" class="pp st"></div><div id="pb-${n}" class="pp sb"></div><div id="pl-${n}" class="pp sl"></div><div id="pr-${n}" class="pp sr"></div></div><div class="mob">M:<span id="m-${n}" class="mob-val">-</span></div><div id="v-${n}"></div><div id="dt-${n}" class="dots"></div>`;
+  d.addEventListener('click',()=>selectTooth(n));
+  document.getElementById(rowId).appendChild(d);
+}
+
+function toggleRange(){
+  if(rangeList){rangeList=null;rangeStart=null;rangeSelMode=false;}
+  else{rangeSelMode=!rangeSelMode;if(!rangeSelMode)rangeStart=null;}
+  updateRangeHighlight();updateRangeBtn();upd();
+}
+function clearRange(){rangeList=null;rangeStart=null;rangeSelMode=false;updateRangeBtn();updateRangeHighlight();upd();}
+function updateRangeBtn(){
+  const btn=document.getElementById('range-btn');
+  if(rangeList){btn.textContent='範囲解除';btn.classList.add('range-active');}
+  else if(rangeSelMode){btn.textContent=rangeStart?'終点を選択':'始点を選択';btn.classList.add('range-active');}
+  else{btn.textContent='範囲選択';btn.classList.remove('range-active');}
+}
+function updateRangeHighlight(){
+  TEETH.forEach(n=>{const el=document.getElementById('t-'+n);if(el)el.classList.remove('range-start-tbox','range-in-tbox');});
+  if(rangeSelMode&&rangeStart){const el=document.getElementById('t-'+rangeStart);if(el)el.classList.add('range-start-tbox');}
+  if(rangeList)rangeList.forEach(n=>{const el=document.getElementById('t-'+n);if(el)el.classList.add('range-in-tbox');});
+}
+
+function selectTooth(n){
+  if(dragSuppressClick){dragSuppressClick=false;return;}
+  if(rangeSelMode){
+    if(rangeStart===null){rangeStart=n;updateRangeBtn();updateRangeHighlight();}
+    else{
+      const i1=INPUT_1.indexOf(rangeStart),i2=INPUT_1.indexOf(n);
+      const lo=Math.min(i1,i2),hi=Math.max(i1,i2);
+      rangeList=INPUT_1.slice(lo,hi+1).filter(t=>!states[t].missing);
+      rangeSelMode=false;rangeStart=null;
+      if(rangeList.length>0)cur1=INPUT_1.indexOf(rangeList[0]);
+      updateRangeBtn();updateRangeHighlight();
+    }
+    upd();return;
+  }
+  if(mode===1){const i=INPUT_1.indexOf(n);if(i>=0)cur1=i;}
+  else{const i=SEQ6.findIndex(s=>s.tooth===n);if(i>=0)cur6=i;}
+  upd();
+}
+function selectPoint(pdIdx){const n=SEQ6[cur6].tooth;const i=SEQ6.findIndex(s=>s.tooth===n&&s.pdIdx===pdIdx);if(i>=0){cur6=i;upd();}}
+function setMode(m){
+  mode=m;
+  document.querySelectorAll('.mode-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.mode-tab')[[1,6].indexOf(m)].classList.add('active');
+  document.getElementById('jaw-wrap').className='jaw-wrap mode-'+m;
+  document.getElementById('phase-bar').classList.toggle('show',m===6);
+  document.getElementById('pt-picker').classList.toggle('show',m===6);
+  TEETH.forEach(n=>renderTBox(n));upd();calc();
+}
+function upd(){
+  document.querySelectorAll('.tbox').forEach(e=>e.classList.remove('active-tbox'));
+  let n;
+  if(mode===1){n=INPUT_1[cur1];document.getElementById('cur-sub').textContent='';updatePhaseBar(-1);document.getElementById('pt-picker').classList.remove('show');}
+  else{const step=SEQ6[cur6];n=step.tooth;document.getElementById('cur-sub').textContent=step.label;updatePhaseBar(step.phaseIdx);renderPicker(n);document.getElementById('pt-picker').classList.add('show');renderTBox(n);}
+  document.getElementById('t-'+n).classList.add('active-tbox');
+  document.getElementById('cur-lbl').textContent='#'+n;
+  const mb=document.getElementById('missing-btn');
+  if(states[n].missing){mb.textContent='欠損解除';mb.classList.add('missing-active');}
+  else{mb.textContent='欠損';mb.classList.remove('missing-active');mb.style.background='#64748b';}
+  const isU=uArr.includes(n),isR=RIGHTS.has(n);
+  document.getElementById('pb-t').textContent=isU?'B':'L';
+  document.getElementById('pb-b').textContent=isU?'P':'B';
+  document.getElementById('pb-l').textContent=isR?'D':'M';
+  document.getElementById('pb-r').textContent=isR?'M':'D';
+  hilightPlq(n);updateRangeHighlight();
+}
+function updatePhaseBar(active){for(let i=0;i<4;i++){const el=document.getElementById('ph-'+i);el.classList.remove('active','done');if(i<active)el.classList.add('done');else if(i===active)el.classList.add('active');}}
+function renderPicker(n){
+  const s=states[n],curPdIdx=SEQ6[cur6].pdIdx;
+  document.getElementById('picker-title').textContent='#'+n+' の計測点を選択';
+  const grid=document.getElementById('picker-grid');grid.innerHTML='';
+  for(let i=0;i<6;i++){const b=s.bop6[i],p=s.pus6[i],v=s.pd6[i];let cls='pt-btn';if(i===curPdIdx)cls+=' selected';if(b&&p)cls+=' has-both';else if(b)cls+=' has-bop';else if(p)cls+=' has-pus';const lbl=ptLabel(n,i);const btn=document.createElement('button');btn.className=cls;btn.innerHTML=`<span class="pt-lbl">${lbl}</span><span class="pt-val ${pdColor(v)}">${v}</span>`;btn.addEventListener('click',()=>selectPoint(i));grid.appendChild(btn);}
+}
+function pr(num){
+  if(rangeList&&rangeList.length>0&&mode===1){rangeList.forEach(n=>{if(!states[n].missing){states[n].pd1=num;renderTBox(n);}});calc();clearRange();return;}
+  if(mode===1){const n=INPUT_1[cur1];if(states[n].missing)return;states[n].pd1=num;renderTBox(n);calc();next1();}
+  else{const step=SEQ6[cur6];if(states[step.tooth].missing){nextSeq6();return;}states[step.tooth].pd6[step.pdIdx]=num;renderTBox(step.tooth);calc();nextSeq6();}
+}
+function next1(){let i=cur1+1;while(i<INPUT_1.length&&states[INPUT_1[i]].missing)i++;if(i<INPUT_1.length){cur1=i;upd();}}
+function nextSeq6(){let i=cur6+1;while(i<SEQ6.length&&states[SEQ6[i].tooth].missing)i++;if(i<SEQ6.length){cur6=i;upd();}}
+function goBack(){
+  if(mode===1){let i=cur1-1;while(i>=0&&states[INPUT_1[i]].missing)i--;if(i>=0){cur1=i;upd();}}
+  else{let i=cur6-1;while(i>=0&&states[SEQ6[i].tooth].missing)i--;if(i>=0){cur6=i;upd();}}
+}
+function tB(){
+  if(rangeList&&rangeList.length>0&&mode===1){const allBop=rangeList.every(n=>!states[n].missing&&states[n].bop);rangeList.forEach(n=>{if(!states[n].missing){states[n].bop=!allBop;renderTBox(n);}});calc();clearRange();return;}
+  if(mode===1){const n=curTooth();states[n].bop=!states[n].bop;renderTBox(n);calc();}
+  else{const step=SEQ6[cur6];states[step.tooth].bop6[step.pdIdx]=!states[step.tooth].bop6[step.pdIdx];renderTBox(step.tooth);renderPicker(step.tooth);calc();}
+}
+function tPs(){
+  if(mode===1){const n=curTooth();states[n].pus=!states[n].pus;renderTBox(n);calc();}
+  else{const step=SEQ6[cur6];states[step.tooth].pus6[step.pdIdx]=!states[step.tooth].pus6[step.pdIdx];renderTBox(step.tooth);renderPicker(step.tooth);calc();}
+}
+function setM(m){
+  if(rangeList&&rangeList.length>0&&mode===1){const allSame=rangeList.every(n=>!states[n].missing&&states[n].mobility===m);rangeList.forEach(n=>{if(!states[n].missing){states[n].mobility=allSame?null:m;document.getElementById('m-'+n).textContent=states[n].mobility!==null?states[n].mobility:'-';}});clearRange();return;}
+  const n=curTooth();states[n].mobility=(states[n].mobility===m)?null:m;
+  document.getElementById('m-'+n).textContent=states[n].mobility!==null?states[n].mobility:'-';
+  if(states[n].mobility!==null){mode===1?next1():nextSeq6();}
+}
+function markMissing(){const n=curTooth();states[n].missing=!states[n].missing;document.getElementById('t-'+n).classList.toggle('missing',states[n].missing);if(states[n].missing){mode===1?next1():nextSeq6();}calc();upd();}
+function clVal(){
+  const n=curTooth();
+  if(mode===1){states[n].pd1='-';}
+  else{const step=SEQ6[cur6];states[n].pd6[step.pdIdx]='-';states[n].bop6[step.pdIdx]=false;states[n].pus6[step.pdIdx]=false;}
+  renderTBox(n);if(mode===6)renderPicker(n);calc();upd();
+}
+function curTooth(){return mode===1?INPUT_1[cur1]:SEQ6[cur6].tooth;}
+function tPl(pos){
+  const n=curTooth(),isU=uArr.includes(n),isR=RIGHTS.has(n);
+  const map={top:isU?'buccal':'lingual',bottom:isU?'lingual':'buccal',left:isR?'distal':'mesial',right:isR?'mesial':'distal'};
+  states[n].plaque[map[pos]]=!states[n].plaque[map[pos]];renderTBox(n);hilightPlq(n);calc();
+}
+function hilightPlq(n){
+  const s=states[n],isU=uArr.includes(n),isR=RIGHTS.has(n);
+  const ON='#facc15',OFF='#fef9c3';
+  const map={top:isU?'buccal':'lingual',bottom:isU?'lingual':'buccal',left:isR?'distal':'mesial',right:isR?'mesial':'distal'};
+  ['top','bottom','left','right'].forEach(p=>{document.getElementById('pb-'+p[0]).style.background=s.plaque[map[p]]?ON:OFF;});
+}
+function pdColor(v){return typeof v==='number'?(v<=3?'':v<=5?'c-o':v<=7?'c-r':'c-p'):'';}
+function cellBg(b,p){return (b&&p)?' has-both':b?' has-bop':p?' has-pus':'';}
+function renderTBox(n){
+  const s=states[n],isL=lArr.includes(n),isR=RIGHTS.has(n);
+  if(mode===1){document.getElementById('dt-'+n).innerHTML=(s.bop?'<div style="width:6px;height:6px;background:#ef4444;border-radius:50%"></div>':'')+( s.pus?'<div style="width:6px;height:6px;background:#3b82f6;border-radius:50%"></div>':''  );}
+  else{const bc=s.bop6.filter(Boolean).length,pc=s.pus6.filter(Boolean).length;document.getElementById('dt-'+n).innerHTML=(bc?'<div style="width:6px;height:6px;background:#ef4444;border-radius:50%"></div>':'')+( pc?'<div style="width:6px;height:6px;background:#3b82f6;border-radius:50%"></div>':''  );}
+  const op=v=>v?'1':'0';
+  document.getElementById('pt-'+n).style.opacity=op(isL?s.plaque.lingual:s.plaque.buccal);
+  document.getElementById('pb-'+n).style.opacity=op(isL?s.plaque.buccal:s.plaque.lingual);
+  document.getElementById('pl-'+n).style.opacity=op(isR?s.plaque.distal:s.plaque.mesial);
+  document.getElementById('pr-'+n).style.opacity=op(isR?s.plaque.mesial:s.plaque.distal);
+  const vEl=document.getElementById('v-'+n);
+  if(mode===1){vEl.className='vnum '+pdColor(s.pd1);vEl.style.width='';vEl.textContent=s.pd1;return;}
+  const row1Idxs=isL?[3,4,5]:[0,1,2],row2Idxs=isL?[0,1,2]:[3,4,5],row1Lbl=isL?'舌':'頬',row2Lbl=isL?'頬':'口蓋';
+  const mkRow=idxs=>idxs.map(i=>{const v=s.pd6[i];return `<span class="pd6-cell ${pdColor(v)}${cellBg(s.bop6[i],s.pus6[i])}">${v}</span>`;}).join('');
+  vEl.className='pd6-wrap';vEl.style.width='100%';
+  vEl.innerHTML=`<div class="pd6-sep">${row1Lbl}</div><div class="pd6-row">${mkRow(row1Idxs)}</div><div class="pd6-sep">${row2Lbl}</div><div class="pd6-row">${mkRow(row2Idxs)}</div>`;
+}
+function calc(){
+  let t=0,b=0,ps=0,pl=0,d4=0,meas=0;
+  TEETH.forEach(n=>{
+    if(states[n].missing)return;t++;
+    const p=states[n].plaque;if(p.buccal)pl++;if(p.mesial)pl++;if(p.distal)pl++;if(p.lingual)pl++;
+    if(mode===1){if(states[n].bop)b++;if(states[n].pus)ps++;if(typeof states[n].pd1==='number'){meas++;if(states[n].pd1>=4)d4++;}}
+    else{b+=states[n].bop6.filter(Boolean).length;ps+=states[n].pus6.filter(Boolean).length;states[n].pd6.forEach(v=>{if(typeof v==='number'){meas++;if(v>=4)d4++;}});}
+  });
+  document.getElementById('s-t').textContent=t;
+  document.getElementById('s-p').textContent=t?Math.round(pl/(t*4)*100):0;
+  const denom=mode===1?t:t*6;
+  document.getElementById('s-b').textContent=denom?Math.round(b/denom*100):0;
+  document.getElementById('s-n').textContent=denom?Math.round(ps/denom*100):0;
+  document.getElementById('s-d').textContent=d4;document.getElementById('s-meas').textContent=meas;
+}
+function copyEMR(){
+  let t=0,b=0,ps=0,d4=[];
+  TEETH.forEach(n=>{if(states[n].missing)return;t++;
+    if(mode===1){if(states[n].bop)b++;if(states[n].pus)ps++;if(typeof states[n].pd1==='number'&&states[n].pd1>=4)d4.push('#'+n+'('+states[n].pd1+'mm)');}
+    else{b+=states[n].bop6.filter(Boolean).length;ps+=states[n].pus6.filter(Boolean).length;const vals=states[n].pd6.filter(v=>typeof v==='number'&&v>=4);if(vals.length)d4.push('#'+n+'('+vals.join('/')+'mm)');}
+  });
+  const pcr=document.getElementById('s-p').textContent,bop=document.getElementById('s-b').textContent,pus=document.getElementById('s-n').textContent;
+  const karteNo=document.getElementById('karte-no').value,ml=mode===1?'1点法':'6点法';
+  const karteStr=karteNo?'カルテNo:'+karteNo+' / ':''  ;
+  const txt=`【歯周基本検査（${ml}）】${karteStr}PCR:${pcr}% / BOP:${bop}% / 排膿:${pus}% / 歯数:${t}本\n4mm以上部位: ${d4.length?d4.join(', '):'なし'}`;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).catch(()=>fbCopy(txt));}else fbCopy(txt);
+  const btn=document.getElementById('copy-btn');btn.textContent='✅ コピー完了!';setTimeout(()=>btn.textContent='📋 カルテコピー',1800);
+}
+function fbCopy(t){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');document.body.removeChild(ta);}
+let lastTap=0;
+document.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTap<280)e.preventDefault();lastTap=now;},{passive:false});
+window.addEventListener('load',init);
+</script></body></html>
